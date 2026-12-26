@@ -17,6 +17,7 @@ python3 build.py
 ## Arquivos
 
 - `aula-tecnologia.html`: a aula pronta. É gerada pelo `build.py`, não edite direto.
+- `index.html`: página de entrada do site, leva direto para a aula.
 - `src.html`: textos, questões, visual e interações. É aqui que se edita.
 - `assets/`: avatar, logo e pontos do globo (derivados do Natural Earth, via `world-atlas`).
 - `build.py`: junta tudo em um único HTML.
