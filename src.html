@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>O mundo que a tecnologia desenha</title>
+<meta name="claude:search" content="Aula interativa em 40 slides sobre o avanço da tecnologia e da inteligência artificial, com foco em educação e mercado de trabalho. A pessoa navega por setas ou deslizando, gira um globo, vota, classifica profissões, simula cenários e responde a um quiz final de 10 questões estilo vestibular. Visual em blocos de vermelho, mostarda, verde e azul, com o Professor Lobão como guia.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,500;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--r:#c4161c;--y:#f0b400;--g:#0b7a34;--b:#007a99;--k:#23282d;--w:#fff;--c:var(--b);--on:#fff;--soft:#eef1f2;--line:#c9d0d3}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;font-size:clamp(16px,min(1.38vw,2.45vh),36px)}
+body{margin:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#fff;color:var(--k);font:500 1.12rem/1.42 "Alegreya Sans","Segoe UI",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+h1,h2,h3{font-weight:900;font-style:italic;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.5rem,3.9rem,13vw)}h2{font-size:2.45rem}h3{font-size:1.4rem}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:start}
+button:focus-visible,a:focus-visible,input:focus-visible,.s:focus-visible{outline:3px solid #000;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+[hidden]{display:none!important}
+#deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}
+#deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:grid}
+.c1{--c:var(--b)}.c2{--c:var(--r)}.c3{--c:var(--y);--on:#23282d}.c4{--c:var(--g)}.c5{--c:var(--k)}
+/* painel pintado + área branca */
+.L{grid-template-columns:36fr 64fr}
+.L.rev{grid-template-columns:64fr 36fr}.L.rev .p{order:2}
+.p{background:var(--c);color:var(--on);padding:2.4rem 2.2rem 0;display:flex;flex-direction:column;gap:1rem;overflow:hidden;min-height:100%}
+.p>:not(.pv):last-child{margin-bottom:2rem}
+.m{padding:2.2rem 2.6rem;display:flex;flex-direction:column;justify-content:center;gap:1.2rem}
+/* faixa no topo */
+.T{grid-template-rows:max-content 1fr}
+.T>.p{overflow:visible;min-height:0;padding:1.7rem 2.6rem 1.5rem;gap:.5rem}.T>.p>:last-child{margin-bottom:0!important}
+.F{background:var(--c);color:var(--on)}
+.src{font-size:max(.82rem,13px);opacity:.82;line-height:1.3}
+.big{font-size:4.6rem;font-weight:900;font-style:italic;line-height:1}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.chip{min-height:44px;padding:.45rem 1.05rem;border:2px solid var(--k);border-radius:99px;font-weight:700;background:#fff;color:var(--k);transition:.2s}
+.chip:hover{background:var(--soft)}.chip[aria-pressed=true]{background:var(--k);color:#fff}
+.act{min-height:46px;padding:.55rem 1.3rem;background:var(--c);color:var(--on);font-weight:800;border-radius:.4rem;transition:.2s}
+.act:hover{transform:translateY(-2px)}.F .act{background:#fff;color:var(--k)}
+.note{background:var(--soft);padding:.9rem 1.1rem;border-radius:.4rem;min-height:3.4rem}
+/* avatar */
+.pv{flex:1 1 0;min-height:0;margin-top:auto;background:var(--bu) bottom center/contain no-repeat;transform-origin:50% 100%;animation:br 4s ease-in-out infinite}
+.full{background:var(--av) bottom center/contain no-repeat;transform-origin:50% 100%;animation:br 4s ease-in-out infinite;display:block}
+@keyframes br{50%{transform:scale(1.012,1.018) rotate(.7deg)}}
+.hop{animation:hop .7s!important}@keyframes hop{25%{transform:translateY(-9%) scale(.97,1.05) rotate(-3deg)}55%{transform:scale(1.06,.93)}75%{transform:translateY(-3%)}}
+.shk{animation:shk .5s!important}@keyframes shk{20%,60%{transform:rotate(-5deg)}40%,80%{transform:rotate(5deg)}}
+/* entrada */
+.js .s:not(.on,.was) .a{opacity:0}
+.on .a{animation:up .65s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*.11s)}
+@keyframes up{from{opacity:0;transform:translateY(1.6rem)}}
+.on .a.sl{animation-name:sl}@keyframes sl{from{opacity:0;transform:translateX(-4rem)}}
+.on .a.po{animation-name:po}@keyframes po{from{opacity:0;transform:scale(.4) rotate(-8deg)}70%{transform:scale(1.06)}}
+/* barras */
+.bars{display:grid;gap:.8rem}
+.bar{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 5rem;gap:.8rem;align-items:center;font-weight:700}
+.bar i{display:block;height:2.1rem;background:var(--c);width:var(--w);border-radius:0 .3rem .3rem 0;transition:width 1s cubic-bezier(.2,.8,.2,1),background .4s;min-width:3px}
+.js .s:not(.on,.was) .bar i{width:0}
+.bar b{font-size:1.5rem;font-weight:900}
+/* capa */
+#capa{background:#fff;color:var(--k);overflow:clip}
+#capa .txt{position:relative;z-index:3;align-self:center;width:52%;padding:2rem 0 2rem 4rem;display:grid;gap:1.2rem;justify-items:start}
+#capa .txt img{width:12rem}
+#capa canvas{position:absolute;z-index:1;width:min(64vw,122vh);aspect-ratio:1;right:-11vw;top:50%;translate:0 -50%;cursor:grab;touch-action:pan-y}
+#capa .full{position:absolute;z-index:2;right:15vw;bottom:-22%;height:112%;aspect-ratio:471/1483}
+#capa .sub{font-size:1.5rem;line-height:1.3;max-width:27ch}
+/* votação */
+.vote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;flex:1;max-height:24rem}
+.vote button{display:flex;flex-direction:column;justify-content:flex-end;gap:.4rem;padding:1.1rem;background:var(--soft);position:relative;overflow:hidden;border-radius:.5rem;min-height:9rem}
+.vote button::before{content:"";position:absolute;inset:auto 0 0;height:var(--h,0%);background:var(--q);transition:height .5s}
+.vote button>*{position:relative}.vote b{font-size:3.4rem;line-height:1;font-weight:900;font-style:italic}.vote span{font-weight:800;font-size:1.2rem;line-height:1.15;background:#fff;color:var(--k);padding:.4rem .6rem;border-radius:.3rem}
+/* roteiro */
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:100%}
+.road button{padding:2rem 1.4rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.6rem;background:var(--c);color:var(--on);transition:padding .3s}
+.road button:hover{padding-bottom:4rem}.road h3{font-size:1.75rem}.road svg{width:4.4rem;margin-bottom:auto}
+svg{display:block;overflow:visible}.ic{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* linha do tempo */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:1.3rem;height:6px;background:var(--line)}
+.tl button{position:relative;padding-top:3.4rem;padding-right:.6rem;font-weight:700;line-height:1.2;min-height:44px}
+.tl button::before{content:"";position:absolute;top:.55rem;left:0;width:1.8rem;height:1.8rem;border-radius:50%;background:#fff;border:6px solid var(--c);transition:.3s}
+.tl button[aria-pressed=true]::before{background:var(--c);scale:1.35}.tl b{display:block;font-size:1.7rem;font-weight:900;font-style:italic}
+.pane{animation:up .4s both}
+.pane h3{font-size:1.9rem;margin-bottom:.4rem}.pane{font-size:1.22rem}
+/* tokens */
+.gen{font-size:1.9rem;font-weight:800;line-height:1.3;min-height:5.2rem}.gen mark{background:var(--y);padding:0 .2em;border-radius:.2em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+input[type=range]{width:100%;height:44px;accent-color:var(--k);margin:0}
+/* pessoas */
+.ppl{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:.35rem .25rem}
+.ppl i{aspect-ratio:1/1.7;background:var(--line);-webkit-mask:var(--pm) center/contain no-repeat;mask:var(--pm) center/contain no-repeat;transition:background .4s;transition-delay:calc(var(--d)*8ms)}
+.ppl i.x{background:var(--c)}.ppl i.z{background:var(--k)}
+.ppl{grid-template-columns:repeat(25,minmax(0,1fr))}#wef i{aspect-ratio:1/1.25}
+/* tarefas */
+.task{display:grid;gap:.55rem}.task button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;padding:.6rem 1rem;background:var(--soft);border-radius:.4rem;font-weight:700;min-height:48px}
+.tag{padding:.2rem .8rem;border-radius:99px;font-weight:800;background:#fff;border:2px dashed #7b858a}
+.tag.t0{background:var(--r);color:#fff;border:2px solid var(--r)}.tag.t1{background:var(--y);border:2px solid var(--y)}.tag.t2{background:var(--g);color:#fff;border:2px solid var(--g)}
+/* cartas */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
+.gc{background:var(--soft);border-radius:.5rem;padding:1rem;display:flex;flex-direction:column;gap:.7rem;justify-content:space-between;transition:background .3s,color .3s}
+.gc b{font-size:1.25rem;line-height:1.15}.gc .row{gap:.4rem;flex-wrap:nowrap}.gc .chip{padding:.3rem .6rem;flex:1;text-align:center}
+.gc.up{background:var(--g);color:#fff}.gc.dn{background:var(--r);color:#fff}
+.fl{padding:1.2rem;border-radius:.5rem;background:var(--soft);min-height:10rem;display:flex;flex-direction:column;gap:.5rem;transition:.3s}
+.fl p{display:none}.fl small{margin-top:auto;font-size:max(.85rem,13px);font-weight:700;text-decoration:underline}
+.fl[aria-expanded=true]{background:var(--c);color:var(--on)}.fl[aria-expanded=true] p{display:block;animation:up .35s both}.fl[aria-expanded=true] small{display:none}
+.F .fl{background:#fff;color:var(--k)}.F .fl[aria-expanded=true]{background:var(--k);color:#fff}
+/* abertura */
+.op{grid-template-columns:1fr 1fr;overflow:clip}
+.op .t{align-self:center;padding:2.5rem 0 2.5rem 4rem;display:grid;gap:1.2rem;justify-items:start}.op .t p{font-size:1.45rem;max-width:32ch}
+.op .full{align-self:end;justify-self:center;height:125%;margin-bottom:-52%;aspect-ratio:471/1483;position:absolute;right:12vw;bottom:-40%;margin:0;z-index:2}
+.op .disc{position:absolute;right:-6vw;top:50%;translate:0 -50%;width:min(56vw,105vh);aspect-ratio:1;border-radius:50%;background:#fff;opacity:.22}
+/* chat */
+.chat{display:grid;gap:.7rem}.chat p{padding:.75rem 1.1rem;border-radius:1rem;max-width:85%;white-space:pre-line}
+.chat .me{background:var(--k);color:#fff;justify-self:end;border-bottom-right-radius:.2rem}.chat .ia{background:var(--soft);border-bottom-left-radius:.2rem}
+.chat p{animation:up .4s both}.chat p:nth-child(2){animation-delay:.35s}.chat p:nth-child(3){animation-delay:.7s}
+/* fichas */
+.ficha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.ficha>div{display:grid;gap:.6rem;align-content:end}.col{height:12rem;display:flex;align-items:flex-end;background:var(--soft);border-radius:.4rem;overflow:hidden}.col i{width:100%;background:var(--q);transition:height .35s;height:var(--h)}
+.st{display:flex;align-items:center;justify-content:space-between}.st button{width:46px;height:46px;border-radius:50%;background:var(--k);color:#fff;font-size:1.6rem;font-weight:800;text-align:center;line-height:1}.st b{font-size:2rem;font-weight:900}
+.gl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1.8rem;align-items:center}.gl canvas{width:100%;max-width:min(30rem,58vh);aspect-ratio:1;justify-self:center;cursor:grab;touch-action:pan-y}
+.sem{display:grid;gap:.7rem}.sem button{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;align-items:center;padding:.65rem 1rem;background:var(--soft);border-radius:.5rem;font-weight:700;min-height:52px;transition:.3s}
+.sem i{width:2.4rem;height:2.4rem;border-radius:50%;background:#fff;border:3px dashed #7b858a;transition:.3s}.sem i.k0{background:var(--g);border:0}.sem i.k1{background:var(--y);border:0}.sem i.k2{background:var(--r);border:0}
+.sem small{display:block;font-weight:500;font-size:1rem}
+.sk{display:grid;gap:.1rem}.sk label{display:grid;grid-template-columns:10rem minmax(0,1fr) 1.4rem;gap:.8rem;align-items:center;font-weight:700}
+.keep{display:grid;gap:1rem;counter-reset:n}.keep li{list-style:none;font-size:1.4rem;line-height:1.25;padding-bottom:1rem;border-bottom:2px solid currentColor;max-width:36ch}.keep li:last-child{border:0;padding:0}
+/* quiz */
+.q{grid-template-columns:43fr 57fr}
+.q .p{padding:1.9rem 2rem 0;gap:.8rem}.q .hd{display:flex;justify-content:space-between;gap:1rem;font-weight:800;font-size:1.15rem}
+.q blockquote{margin:0;font-size:1.12rem;line-height:1.38}.q .cmd{font-weight:800;font-size:1.22rem;line-height:1.3}
+.q .p .src{margin:0}
+.q .pv{min-height:0;max-height:15rem}
+.q .m{padding:1.5rem 2rem;gap:.6rem}
+.alt{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:.8rem;align-items:center;padding:.6rem .9rem;background:var(--soft);border-radius:.5rem;line-height:1.28;font-size:1.06rem;min-height:52px;transition:background .25s,transform .2s,opacity .3s}
+.alt>b{width:2.4rem;height:2.4rem;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.2rem;font-weight:900}
+.alt:not(:disabled):hover{transform:translateX(.4rem);background:#dfe5e7}.alt:disabled{cursor:default;color:inherit}
+.alt.ok{background:var(--g);color:#fff}.alt.ko{background:var(--r);color:#fff}.alt.ok>b,.alt.ko>b{color:var(--k)}.alt.cut{opacity:.35;text-decoration:line-through}
+.done .alt:not(.ok,.ko){opacity:.6}
+.fb{font-size:1.05rem;line-height:1.35;border-left:0;background:var(--k);color:#fff;padding:.8rem 1rem;border-radius:.5rem;animation:up .4s both}
+/* navegação */
+nav{display:flex;align-items:center;gap:.4rem;padding:.3rem .8rem;background:var(--k);color:#fff;position:relative;z-index:20}
+nav button{min-width:44px;height:44px;display:grid;place-items:center;border-radius:.4rem}nav button:hover{background:#454d54}nav svg{width:24px;height:24px}
+#tipb{width:48px;height:48px;border-radius:50%;background:#fff var(--bu) 50% 0/118% no-repeat;border:3px solid var(--y);flex:none}#tipb:hover{background-color:#fff}
+#prog{flex:1;height:8px;background:#454d54;border-radius:9px;overflow:hidden;margin:0 .6rem}#prog i{display:block;height:100%;background:var(--y);width:0;transition:width .4s}
+#num{font-weight:800;white-space:nowrap}
+#tip{position:fixed;z-index:30;left:1rem;bottom:72px;width:min(26rem,calc(100vw - 2rem));background:#fff;color:var(--k);border:3px solid var(--k);padding:1rem 1.2rem;border-radius:1rem 1rem 1rem .1rem;font-weight:700;animation:po .35s both}
+dialog{border:0;border-radius:.7rem;padding:1.6rem;width:min(62rem,94vw);max-height:88vh;color:var(--k);background:#fff;overflow:auto}dialog::backdrop{background:#000a}
+dialog .hd{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem}
+#ix{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.4rem}#ix button{padding:.5rem .8rem;border-radius:.3rem;background:var(--c);color:var(--on);font-weight:700;min-height:44px;line-height:1.2}
+#src li{margin-bottom:.5rem}#src{padding-left:1.2rem}dialog a{color:#005f78}
+.res{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.6rem;align-items:end}.res .full{height:24rem;width:100%}
+.cf{position:fixed;z-index:60;width:12px;height:18px;pointer-events:none;animation:cf var(--t) linear forwards}@keyframes cf{to{transform:translate(var(--x),105vh) rotate(900deg)}}
+@media(max-width:820px){
+ h2{font-size:1.95rem}.big{font-size:3.6rem}
+ .L,.L.rev,.q,.gl,.op{grid-template-columns:minmax(0,1fr)}.L,.q{grid-template-rows:max-content 1fr}.pw{grid-template-columns:minmax(0,1fr)!important;gap:.8rem!important}#rad{max-height:14rem}#hum .fl{padding:.8rem}#hum{gap:.7rem}#hum h3{font-size:1.2rem}.L.rev .p{order:0}
+ .p,.T>.p,.q .p{padding:1.3rem 1.1rem 1.2rem;min-height:0;overflow:visible}.p>:not(.pv):last-child{margin-bottom:0}
+ .p .pv,.q .pv{display:none}.m,.q .m{padding:1.2rem 1.1rem 1.6rem;justify-content:flex-start}
+ .three,.vote.v{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ppl{grid-template-columns:repeat(20,minmax(0,1fr))}.vote{grid-template-columns:minmax(0,1fr);max-height:none}.vote button{min-height:7rem}
+ .road{grid-template-columns:minmax(0,1fr)}.road button{padding:.8rem 1.1rem;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:0 1rem;align-items:center;align-content:center}.road button:hover{padding-bottom:.8rem}.road svg{width:3rem;margin:0;grid-row:span 2}.road h3{align-self:end}.road p{align-self:start}
+ #capa .txt{width:100%;padding:1.4rem 1.2rem;align-self:start}#capa .txt img{width:8.5rem}#capa h1{font-size:clamp(2.1rem,11vw,4rem)}#capa .sub{font-size:1.15rem}
+ #capa canvas{width:min(118vw,68vh);right:50%;translate:50% 0;top:auto;bottom:-14vh}#capa .full{height:58vh;right:50%;translate:50% 0;bottom:-19vh}
+ .op .t{padding:1.6rem 1.2rem;align-self:start;position:relative;z-index:3}.op .t h2{font-size:2.5rem!important}.op .t p{font-size:1.2rem}.op .full{height:58vh;right:50%;translate:50% 0;bottom:-19vh}.st{flex-wrap:wrap}.st b{order:-1;width:100%;text-align:center}.st button{width:44px;height:44px}.op .disc{width:min(110vw,62vh);right:50%;translate:50% 0;top:auto;bottom:-22vh}.fin .full{height:48vh;bottom:-18vh}.fin .disc{width:min(100vw,46vh);bottom:-18vh}
+ .bar{grid-template-columns:minmax(0,1fr) 4.4rem;gap:.1rem .6rem}.bar span{grid-column:1/-1}.bar i{height:1.6rem}
+ .tl b{font-size:1.2rem}.tl button{font-size:.92rem}.gen{font-size:1.5rem}.sk label{grid-template-columns:minmax(0,1fr) 1.6rem}.sk label span{grid-column:1/-1}
+ .fl{min-height:0}.gl canvas{max-width:16rem}.col{height:9rem}
+ #fs,#prog{display:none}nav{justify-content:space-between;gap:0}.res{grid-template-columns:minmax(0,1fr)}.res .full{display:none}.keep li{font-size:1.2rem}
+}
+@media(max-width:820px) and (max-height:500px),(max-height:430px){#capa .full,.op .full{display:none}}
+@media(max-width:820px) and (max-height:700px){.fin .full,.fin .disc{display:none}}
+@media(max-height:500px){.p{overflow:visible!important;min-height:auto!important}.pv{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.js .s .a:not(.disc){opacity:1!important}}
+</style></head><body>
+<main id="deck" aria-label="Slides">
+
+<section class="s" id="capa"><div class="txt">
+<img class="a" src="@@LOGO@@" alt="Mais Geo">
+<h1 class="a sl" style="--i:1">O mundo que a tecnologia desenha</h1>
+<p class="sub a" style="--i:3">Previsões para a educação e o mercado de trabalho na era da inteligência artificial</p>
+<p class="a" style="--i:4"><b>Professor Lobão</b></p>
+<button class="act a" data-go="1" style="--i:5;background:var(--r);color:#fff">Começar a aula</button></div>
+<canvas data-globe="capa" role="img" aria-label="Globo giratório com os continentes nas cores do Mais Geo"></canvas>
+<button class="full av" aria-label="Professor Lobão: ouvir a dica"></button></section>
+
+<section class="s L c1"><div class="p"><h2 class="a">Antes de tudo: qual é o seu palpite?</h2><p class="a" style="--i:1">Levante a mão. A cada voto, toque na coluna. No fim da aula a gente volta aqui.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><h3>Até 2030, a tecnologia vai…</h3><div class="vote" id="vote"></div><div class="row"><button class="chip" id="vz">Zerar votos</button><span id="vt"></span></div></div></section>
+
+<section class="s"><div class="road" id="road"></div></section>
+
+<section class="s T c1"><div class="p"><h2 class="a">Toda revolução técnica mudou o trabalho</h2><p>Toque em cada fase e compare o que a máquina passou a fazer.</p></div>
+<div class="m" data-pick="rev"></div></section>
+
+<section class="s L c1"><div class="p"><h2 class="a">A IA generativa prevê a próxima palavra</h2><p class="a" style="--i:1">Ela aprende padrões em enormes volumes de texto e calcula continuações prováveis. Provável não é o mesmo que verdadeiro.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><p class="gen" id="gen" aria-live="polite"></p><div class="bars" id="genb"></div><div class="row"><button class="act" id="gn">Gerar próxima palavra</button><button class="chip" id="gr">Recomeçar</button></div><p class="src">Simulação didática: as porcentagens são ilustrativas.</p></div></section>
+
+<section class="s T c1"><div class="p"><h2 class="a">Previsão não é destino: três ritmos possíveis</h2><p>Arraste o controle e veja o que muda em cada cenário.</p></div>
+<div class="m"><input type="range" id="cen" min="0" max="2" value="1" aria-label="Ritmo da mudança"><div class="row" style="justify-content:space-between;font-weight:800"><span>Lento</span><span>Gradual</span><span>Acelerado</span></div><div id="ceno" aria-live="polite"></div><p class="src">Cenários construídos para debate. Especialistas divergem sobre a velocidade da mudança.</p></div></section>
+
+<section class="s F c2 op"><div class="t"><h2 class="a sl" style="font-size:3.8rem">E o meu emprego, professor?</h2><p class="a" style="--i:2">A pergunta certa não é só “quantas vagas somem?”. É também quais surgem, onde surgem e quem consegue chegar até elas.</p></div><div class="disc a po"></div><button class="full av" aria-label="Professor Lobão: ouvir a dica"></button></section>
+
+<section class="s L c2"><div class="p"><h2 class="a">O saldo projetado é positivo. A transição é o problema</h2><p class="a" style="--i:1">Projeção para 2025 a 2030, feita a partir de uma pesquisa com mais de mil grandes empregadores.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><div class="bars"><div class="bar"><span>Vagas criadas</span><i style="--w:100%;background:var(--g)"></i><b data-n="170">170 mi</b></div><div class="bar"><span>Vagas eliminadas</span><i style="--w:54.1%"></i><b data-n="92">92 mi</b></div><div class="bar"><span>Saldo</span><i style="--w:45.9%;background:var(--k)"></i><b data-n="78">78 mi</b></div></div>
+<button class="act" data-show="sal" style="align-self:start">Por que o saldo não conta tudo?</button><p class="note" id="sal" hidden>Quem perde a vaga nem sempre pode ocupar a nova: ela pode exigir outra formação, ficar em outra cidade ou pagar menos. Saldo é uma conta de vagas, não de pessoas.</p><p class="src">Fonte: Fórum Econômico Mundial, Future of Jobs Report 2025.</p></div></section>
+
+<section class="s L c2"><div class="p"><h2 class="a">A IA muda tarefas antes de mudar profissões</h2><p class="a" style="--i:1">Escolha uma profissão. Discuta cada tarefa com a turma e toque para revelar.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><div class="row" id="prof"></div><div class="task" id="task"></div><p class="src">Classificação didática, para debate. Na prática, varia conforme a empresa, o país e a regulação.</p></div></section>
+
+<section class="s T c2"><div class="p"><h2 class="a">Países ricos têm mais empregos expostos à IA</h2></div>
+<div class="m"><div class="row" id="fmi"></div><div class="pw" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:1.6rem;align-items:center"><div><p class="big" id="fmin" aria-live="polite">40%</p><p id="fmit"></p></div><div class="ppl" id="fmip"></div></div><p class="note"><b>Exposto não quer dizer extinto.</b> Parte dessas pessoas pode ser substituída em algumas tarefas; outra parte pode produzir mais com a ferramenta.</p><p class="src">Fonte: FMI, Gen-AI: Artificial Intelligence and the Future of Work, 2024. Cada figura representa 1% dos empregos.</p></div></section>
+
+<section class="s T c2"><div class="p"><h2 class="a">Em alta ou em queda até 2030?</h2><p>Dê o palpite em cada carta. <b id="gsc">0 de 8 acertos</b></p></div><div class="m"><div class="cards" id="guess"></div><p class="src">Fonte: Fórum Econômico Mundial, Future of Jobs Report 2025 (expectativa dos empregadores).</p></div></section>
+
+<section class="s L rev c2"><div class="p"><h2 class="a">O impacto não é igual para homens e mulheres</h2><p class="a" style="--i:1">As mulheres estão mais presentes em funções administrativas, justamente as mais expostas à IA generativa.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><p style="font-size:1.35rem"><b>1 em cada 4 trabalhadores</b> no mundo está em ocupação com algum grau de exposição. No grau mais alto, a fatia é bem menor:</p><div class="bars"><div class="bar"><span>Mulheres</span><i style="--w:98%"></i><b>4,7%</b></div><div class="bar"><span>Total</span><i style="--w:69%;background:var(--k)"></i><b>3,3%</b></div><div class="bar"><span>Homens</span><i style="--w:50%;background:var(--b)"></i><b>2,4%</b></div></div>
+<button class="act" data-show="oit" style="align-self:start">E nos países de renda alta?</button><p class="note" id="oit" hidden>A distância aumenta: 9,6% do emprego feminino está no grau mais alto de exposição, contra 3,5% do masculino.</p><p class="src">Fonte: OIT, Generative AI and Jobs: A Refined Global Index of Occupational Exposure, 2025.</p></div></section>
+
+<section class="s L c2"><div class="p"><h2 class="a">E se faltar o primeiro degrau?</h2><p class="a" style="--i:1">Tarefas simples eram a escola prática de quem estava começando. São também as mais fáceis de automatizar.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><div style="display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:1.8rem;align-items:center"><svg viewBox="0 0 160 300" id="lad" style="max-height:24rem;width:100%" role="img" aria-label="Escada com o primeiro degrau caindo"><g stroke="#23282d" stroke-width="10" stroke-linecap="round"><path d="M30 295 46 8M130 295 114 8"/><path d="M44 40H116M41 90H119M38 140H122M36 190H124"/></g><path id="deg" d="M33 243H127" stroke="#c4161c" stroke-width="12" stroke-linecap="round"/></svg>
+<div style="display:grid;gap:1rem"><p class="big" style="color:var(--r)">−19%</p><p style="font-size:1.25rem">Nos Estados Unidos, é quanto o emprego de jovens de 22 a 25 anos em ocupações muito expostas à IA estava abaixo do esperado, na comparação com jovens de áreas menos expostas.</p><button class="act" data-show="can" style="justify-self:start">Isso prova que a culpa é da IA?</button><p class="note" id="can" hidden>Não. Os autores tratam o dado como sinal de alerta, não como prova de causa. A diferença diminui quando se considera a escolaridade, e parte da tendência já vinha de antes.</p></div></div><p class="src">Fonte: Stanford Digital Economy Lab, Canaries in the Coal Mine?, revisão de agosto de 2026.</p></div></section>
+
+<section class="s L c2"><div class="p"><h2 class="a">No Brasil, o chefe pode ser um algoritmo</h2><p class="a" style="--i:1">O aplicativo distribui a corrida, define o preço e avalia o desempenho.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><h3>Pessoas com aplicativo como trabalho principal</h3><div class="bars"><div class="bar"><span>2022</span><i style="--w:72%"></i><b>1,3 mi</b></div><div class="bar"><span>2024</span><i style="--w:94%"></i><b>1,7 mi</b></div><div class="bar"><span>2025</span><i style="--w:100%"></i><b>1,8 mi</b></div></div>
+<div class="two"><button class="fl" aria-expanded="false"><h3>Para uns, autonomia</h3><p>Horário flexível, entrada rápida e renda para quem não acha outra vaga.</p><small>Ver argumento</small></button><button class="fl" aria-expanded="false"><h3>Para outros, precarização</h3><p>Custos e riscos por conta do trabalhador, jornadas longas e menos proteção social.</p><small>Ver argumento</small></button></div><p class="src">Fonte: IBGE, PNAD Contínua, módulo sobre trabalho por plataformas (estatística experimental).</p></div></section>
+
+<section class="s T c2"><div class="p"><h2 class="a">De cada 100 trabalhadores, 59 vão precisar de formação</h2></div>
+<div class="m"><div class="ppl" id="wef"></div><div class="row" id="wefb"></div><p class="note" id="weft" aria-live="polite"></p><p class="src">Fonte: Fórum Econômico Mundial, Future of Jobs Report 2025. O relatório estima que 39% das habilidades atuais mudem ou fiquem defasadas até 2030.</p></div></section>
+
+<section class="s L rev c2"><div class="p"><h2 class="a">A máquina produz mais. Quem fica com o ganho?</h2><p class="a" style="--i:1">Você tem 10 fichas de produtividade. Distribua e defenda a sua escolha.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><div class="ficha" id="ficha"></div><p class="note" id="fichat" aria-live="polite"></p></div></section>
+
+<section class="s F c3 op"><div class="t"><h2 class="a sl" style="font-size:3.8rem">A escola depois da resposta pronta</h2><p class="a" style="--i:2">Se qualquer celular responde em segundos, o valor da escola passa a ser outro: perguntar melhor, checar, argumentar e conviver.</p></div><div class="disc a po" style="opacity:.45"></div><button class="full av" aria-label="Professor Lobão: ouvir a dica"></button></section>
+
+<section class="s L c3"><div class="p"><h2 class="a">O aluno já usa. A escola ainda orienta pouco</h2><p class="a" style="--i:1">Uso de IA generativa em pesquisas escolares, entre estudantes brasileiros usuários de internet.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><div class="bars"><div class="bar"><span>Anos iniciais</span><i style="--w:15%"></i><b>15%</b></div><div class="bar"><span>Anos finais</span><i style="--w:39%"></i><b>39%</b></div><div class="bar"><span>Ensino médio</span><i style="--w:70%"></i><b>70%</b></div></div><button class="act" data-show="tic" style="align-self:start">E quantos receberam orientação?</button><div id="tic" hidden class="bars"><div class="bar"><span>Ensino médio com orientação</span><i style="--w:32%;background:var(--r)"></i><b>32%</b></div></div><p class="src">Fonte: Cetic.br, TIC Educação 2024, divulgada em 2025.</p></div></section>
+
+<section class="s T c3"><div class="p"><h2 class="a">Foi bem no treino. E na prova?</h2><p>Quase mil estudantes do ensino médio, na Turquia, treinaram matemática com e sem IA. Compare os dois momentos.</p></div>
+<div class="m"><div class="row" id="pn"></div><div class="bars" id="pnb"></div><p class="note" id="pnt" aria-live="polite"></p><p class="src">Fonte: Bastani et al., PNAS, 2025. Diferença em relação ao grupo que estudou sem IA. É um estudo em uma única escola.</p></div></section>
+
+<section class="s L c3"><div class="p"><h2 class="a">Muleta ou tutora? Depende do pedido</h2><p class="a" style="--i:1">O mesmo aluno, a mesma ferramenta, dois aprendizados diferentes.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><div class="row" id="ch"></div><div class="chat" id="chat" aria-live="polite"></div><p class="src">Diálogo criado como exemplo.</p></div></section>
+
+<section class="s F c3" style="align-content:center;padding:2.4rem 3rem;gap:1.4rem"><div><h2 class="a">O que o professor faz e a tela não faz</h2><p class="a" style="--i:1;font-size:1.25rem;max-width:60ch;margin-top:.6rem">A UNESCO calcula que o mundo precisa de mais 44 milhões de professores até 2030. O desafio é formar e valorizar, não dispensar.</p></div>
+<div class="two" id="hum"></div><p class="src">Fonte da estimativa: UNESCO, relatório global sobre professores, 2024.</p></section>
+
+<section class="s T c3"><div class="p"><h2 class="a">Avaliar o caminho, não só a entrega</h2><p>Toque em cada atividade e transforme a versão antiga.</p></div><div class="m"><div class="task" id="aval"></div></div></section>
+
+<section class="s L c3"><div class="p"><h2 class="a">Celular na escola: pode ou não pode?</h2><p class="a" style="--i:1">A Lei 15.100, de 2025, restringe o uso de aparelhos pessoais na educação básica. Julgue cada situação.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><div class="sem" id="lei"></div><p class="src">Fonte: Lei nº 15.100, de 13 de janeiro de 2025.</p></div></section>
+
+<section class="s L c4"><div class="p"><h2 class="a">2,2 bilhões de pessoas ainda estão fora da internet</h2><p class="a" style="--i:1">Quase todas, 96%, vivem em países de renda baixa e média.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><h3>População que usa a internet</h3><div class="bars"><div class="bar"><span>Países de renda alta</span><i style="--w:94%"></i><b>94%</b></div><div class="bar"><span>Média mundial</span><i style="--w:74%;background:var(--k)"></i><b>74%</b></div><div class="bar"><span>Países de renda baixa</span><i style="--w:23%;background:var(--r)"></i><b>23%</b></div></div><button class="act" data-show="itu" style="align-self:start">Ter sinal resolve?</button><p class="note" id="itu" hidden>Não basta. Exclusão digital envolve também preço, qualidade da conexão, aparelho adequado e saber usar. Quem só tem um celular com poucos dados não disputa em igualdade.</p><p class="src">Fonte: UIT, Facts and Figures 2025.</p></div></section>
+
+<section class="s L c4"><div class="p"><h2 class="a">A nuvem tem tomada</h2><p class="a" style="--i:1">Cada resposta passa por prédios cheios de servidores, que consomem eletricidade e precisam ser resfriados.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><div class="row" id="en"></div><svg viewBox="0 0 520 210" id="srv" style="max-height:15rem" role="img" aria-label="Servidores acesos conforme o consumo"></svg><p><span class="big" id="enn">415</span> <b style="font-size:1.5rem">TWh por ano</b></p><p class="note" id="ent" aria-live="polite"></p><p class="src">Fonte: Agência Internacional de Energia, Energy and AI, 2025 (cenário-base).</p></div></section>
+
+<section class="s T c4"><div class="p"><h2 class="a">A IA parece imaterial, mas tem geografia</h2><p>Escolha um lugar e o globo gira até ele.</p></div>
+<div class="m"><div class="gl"><canvas data-globe="cadeia" role="img" aria-label="Globo com os lugares da cadeia produtiva da IA"></canvas><div style="display:grid;gap:1rem"><div class="row" id="lug"></div><div class="note" id="lugt" aria-live="polite" style="min-height:9rem"></div></div></div></div></section>
+
+<section class="s L c4"><div class="p"><h2 class="a">Brasil: o que pesa a favor e contra</h2><p class="a" style="--i:1">Toque nos argumentos para colocar na balança.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><svg viewBox="0 0 520 190" style="max-height:14rem" role="img" aria-label="Balança"><path d="M260 30V170M200 176H320" stroke="#23282d" stroke-width="10" stroke-linecap="round"/><g id="beam" style="transform-origin:260px 34px;transition:transform .7s cubic-bezier(.3,1.6,.5,1)"><path d="M80 34H440" stroke="#23282d" stroke-width="9" stroke-linecap="round"/><g id="pl"></g></g><circle cx="260" cy="34" r="12" fill="#23282d"/></svg><div class="two" id="bal"></div><p class="src">Fontes: EPE, Balanço Energético Nacional 2025; IBGE, PNAD Contínua 2025; Cetic.br, TIC Educação 2024.</p></div></section>
+
+<section class="s L c5"><div class="p"><h2 class="a">Que competências você já treina?</h2><p class="a" style="--i:1">Mova os controles, de 1 a 5, e observe o formato do seu mapa. O ponto mais curto é por onde começar.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><div class="gl"><svg viewBox="-150 -135 300 265" id="rad" role="img" aria-label="Mapa das suas competências"></svg><div class="sk" id="sk"></div></div><p class="note" id="skt" aria-live="polite"></p><p class="src">Autoavaliação para reflexão, não é teste. Sete em cada dez empresas ouvidas pelo Fórum consideram o pensamento analítico essencial.</p></div></section>
+
+<section class="s L c5"><div class="p"><h2 class="a">O semáforo do uso responsável da IA</h2><p class="a" style="--i:1">Verde: siga. Amarelo: só com cuidado. Vermelho: pare. Decida com a turma e toque para conferir.</p><button class="pv av" aria-label="Dica do professor"></button></div>
+<div class="m"><div class="sem" id="semf"></div></div></section>
+
+<section class="s F c4 op fin"><div class="t"><h2 class="a sl">Para a sua prova, guarde</h2><ol class="keep" style="padding:0"><li class="a" style="--i:1">A tecnologia transforma tarefas, cria e elimina vagas. O saldo não mostra quem ficou para trás.</li><li class="a" style="--i:2">Na escola, a IA ajuda quando orienta o raciocínio e atrapalha quando o substitui.</li><li class="a" style="--i:3">Renda, energia, território e políticas públicas decidem quem ganha com a mudança.</li></ol><div class="row a" style="--i:5"><button class="act" data-go="30">Encarar o superquiz</button><button class="chip" data-go="1">Rever os palpites</button></div></div><div class="disc a po"></div><button class="full av" aria-label="Professor Lobão: ouvir a dica"></button></section>
+</main>
+
+<nav aria-label="Controles"><button id="tipb" aria-label="Dica do professor" title="Dica do professor (D)"></button>
+<button id="pr" aria-label="Slide anterior"><svg class="ic" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button><span id="num">1 / 40</span><button id="nx" aria-label="Próximo slide"><svg class="ic" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+<div id="prog"><i></i></div>
+<button id="ixb" aria-label="Índice e fontes" title="Índice (I)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<button id="snd" aria-label="Som" aria-pressed="true" title="Som (S)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9q3 3 0 6"/><path id="mut" d="M3 3 21 21" visibility="hidden"/></svg></button>
+<button id="fs" aria-label="Tela cheia" title="Tela cheia (F)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></nav>
+<div id="tip" role="status" hidden></div>
+<dialog id="dix"><div class="hd"><h2>Índice</h2><button class="chip" data-close>Fechar</button></div><div id="ix"></div><h3 style="margin:1.4rem 0 .6rem">Fontes para conferir</h3><ul id="src"></ul></dialog>
+<dialog id="dres"><div class="hd"><h2 id="rt"></h2><button class="chip" data-close>Fechar</button></div><div class="res"><div class="full"></div><div style="display:grid;gap:1rem;align-self:center"><p class="big" id="rn"></p><p id="rm" style="font-size:1.25rem"></p><div class="row" id="rq"></div><div class="row"><button class="act" id="rz" style="background:var(--r)">Refazer o quiz</button></div></div></div></dialog>
+
+<script>{
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],R=document.documentElement;
+R.classList.add('js');R.style.setProperty('--av','url("@@AV@@")');R.style.setProperty('--bu','url("@@BU@@")');
+R.style.setProperty('--pm',`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 17'%3E%3Ccircle cx='5' cy='2.6' r='2.4'/%3E%3Cpath d='M1 9a4 3.4 0 0 1 8 0v3H7.5v5h-5v-5H1z'/%3E%3C/svg%3E")`);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let st={v:[0,0,0],q:{},h:{},k:[3,3,3,3,3]};
+try{Object.assign(st,JSON.parse(sessionStorage.lobao||'{}'))}catch(e){}
+const save=()=>{try{sessionStorage.lobao=JSON.stringify(st)}catch(e){}};
+/* som */
+let ac,son=true;
+const beep=(...ns)=>{if(!son)return;try{ac=ac||new AudioContext;ns.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.24)})}catch(e){}};
+const cls=(e,c)=>{if(calm)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),750)};
+const conf=n=>{if(calm)return;for(let i=0;i<n;i++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${Math.random()*100}vw;top:-20px;background:${['#c4161c','#f0b400','#0b7a34','#00a5c9'][i%4]};--t:${1.6+Math.random()*1.6}s;--x:${Math.random()*200-100}px`;document.body.append(c);setTimeout(()=>c.remove(),3300)}};
+/* grupo de botões com uma opção ativa */
+const pick=(box,labels,fn,start=0,kl='chip')=>{box.innerHTML=labels.map((l,i)=>`<button class="${kl}" data-i="${i}">${l}</button>`).join('');const go=i=>{$$('button',box).forEach((b,j)=>b.setAttribute('aria-pressed',j==i));fn(i)};$$('button',box).forEach((b,i)=>b.onclick=()=>{beep(440+i*70);go(i)});go(start)};
+
+/* ===== QUIZ ===== */
+const Q=[
+{c:'c2',f:'Dados: Fórum Econômico Mundial, 2025.',t:'Uma pesquisa com grandes empregadores projeta que, entre 2025 e 2030, a transformação do mercado criará 170 milhões de postos de trabalho e eliminará 92 milhões em todo o mundo.',c2:'A leitura mais adequada desses dados é a de que',ok:1,a:[
+['o saldo positivo assegura a recolocação de quem perdeu a vaga, pois há mais postos criados do que eliminados.','Mistura vagas com pessoas. Sobrar vaga não garante que o demitido tenha a formação exigida ou more perto dela.'],
+['o ganho líquido de 78 milhões de postos pode conviver com desemprego, já que as novas vagas exigem outros perfis.','O saldo é 170 − 92 = 78 milhões, mas ele não informa onde estão as vagas nem quem consegue ocupá-las.'],
+['a eliminação de 92 milhões de postos indica uma redução do emprego total no mundo ao fim do período.','Considera só a perda. Com 170 milhões de vagas criadas, a projeção é de aumento do total.'],
+['a soma dos dois valores revela que 262 milhões de pessoas terão uma ocupação nova até 2030.','A soma mede o tamanho da movimentação de vagas, não o número de pessoas com ocupação nova.'],
+['a criação de postos supera a eliminação porque a tecnologia atinge apenas atividades braçais.','A causa apontada é falsa: funções de escritório, como digitação e caixa de banco, estão entre as que mais caem.']],
+d:'Faça a conta do saldo e depois pergunte: esse número fala de vagas ou de pessoas?'},
+{c:'c2',f:'Dados: FMI, 2024.',t:'Segundo o FMI, cerca de 60% dos empregos nas economias avançadas estão expostos à inteligência artificial. Nos países de baixa renda, a proporção é de 26%.',c2:'Essa diferença se explica, principalmente, pelo fato de que as economias avançadas',ok:3,a:[
+['têm trabalhadores menos escolarizados, o que facilita a substituição por sistemas automáticos.','É o contrário: a escolaridade média é maior, e a IA generativa alcança justamente tarefas de quem estudou mais.'],
+['concentram a produção agrícola mecanizada, setor em que a IA generativa é mais empregada.','A agricultura ocupa parcela pequena dos trabalhadores nesses países e não explica a exposição elevada.'],
+['têm leis trabalhistas mais flexíveis, que permitem trocar empregados por programas de computador.','A legislação pode influenciar demissões, mas o indicador mede o tipo de tarefa realizada, não a facilidade de demitir.'],
+['reúnem maior parcela de ocupações baseadas em tarefas cognitivas, como análise, escrita e gestão.','A IA generativa atua sobre linguagem e informação, tarefas mais presentes em economias de serviços avançados.'],
+['já encerraram a transição digital, de modo que os empregos expostos foram extintos.','Se já tivessem sido extintos, não entrariam na conta. Exposição indica possibilidade de mudança, não extinção.']],
+d:'Pense no tipo de tarefa que a IA generativa faz bem: carregar caixas ou lidar com textos?'},
+{c:'c1',f:'Texto elaborado para esta aula.',t:'O tear mecânico substituiu a força e a habilidade manual do artesão. O robô industrial assumiu movimentos repetitivos na linha de montagem. A IA generativa, por sua vez, redige relatórios, resume processos e escreve códigos.',c2:'Em relação às ondas anteriores de automação, a novidade descrita no texto está',ok:0,a:[
+['no alcance de tarefas cognitivas antes associadas a profissionais qualificados.','Redigir, resumir e programar são tarefas de linguagem e raciocínio, menos atingidas pelas ondas anteriores.'],
+['na substituição do trabalho humano por máquinas em atividades produtivas.','Isso já ocorria com o tear e com o robô. É semelhança entre as fases, não novidade.'],
+['na eliminação da necessidade de supervisão humana sobre o resultado final.','O texto não afirma isso. A IA comete erros, e a revisão humana segue necessária.'],
+['no deslocamento da produção para regiões com mão de obra mais barata.','Esse é um processo da globalização industrial, que o texto não menciona.'],
+['na padronização dos bens fabricados em larga escala para o mercado.','Padronização em massa marcou a segunda revolução industrial, com a linha de montagem.']],
+d:'Compare os verbos: tecer, montar, redigir. O que mudou no tipo de trabalho?'},
+{c:'c3',f:'Dados: Bastani et al., PNAS, 2025.',t:'Em um experimento, estudantes com acesso livre a um chatbot foram 48% melhor nos exercícios de matemática do que os colegas sem IA. Na prova, sem a ferramenta, ficaram 17% abaixo deles. Um terceiro grupo usou uma versão que dava pistas em vez de respostas e, na prova, igualou-se ao grupo sem IA.',c2:'Os resultados permitem concluir que',ok:2,a:[
+['a IA prejudica o aprendizado de matemática, qualquer que seja a forma de utilização.','O terceiro grupo desmente: com pistas em vez de respostas, a queda na prova praticamente desapareceu.'],
+['o bom desempenho nos exercícios comprova que o conteúdo foi aprendido pelos estudantes.','O grupo de acesso livre foi melhor no treino e pior na prova. Acertar com ajuda não comprova aprendizado.'],
+['o desempenho assistido pode mascarar lacunas, e o desenho da ferramenta altera esse efeito.','A alternativa junta as duas evidências: o contraste entre treino e prova e a diferença entre as versões.'],
+['a versão com pistas elevou as notas da prova acima das obtidas pelos alunos sem IA.','Extrapola o dado. Esse grupo se igualou ao grupo sem IA na prova, não o superou.'],
+['a prova sem consulta é inadequada para medir o que se aprendeu com o apoio da IA.','É uma opinião sobre avaliação, não uma conclusão do experimento, que usou a prova para medir a autonomia.']],
+d:'A alternativa certa precisa explicar os três grupos, não apenas um.'},
+{c:'c3',f:'Dados: Cetic.br, TIC Educação 2024.',t:'No Brasil, 70% dos estudantes do ensino médio usuários de internet recorrem à IA generativa em pesquisas escolares. Apenas 32% dos alunos dessa etapa dizem ter recebido orientação da escola sobre o uso da ferramenta.',c2:'A relação entre os dois percentuais evidencia',ok:4,a:[
+['a rejeição dos estudantes às orientações oferecidas pelas escolas sobre tecnologia.','O dado mostra quem recebeu orientação. Não informa que ela foi oferecida e recusada.'],
+['a universalização do acesso à internet de qualidade entre os jovens brasileiros.','A pesquisa considera quem já é usuário de internet, portanto não mede universalização nem qualidade.'],
+['a eficácia do aprendizado autônomo, que dispensa a mediação do professor.','Usar muito não é o mesmo que aprender bem. Os percentuais não medem aprendizagem.'],
+['a proibição da inteligência artificial na maior parte das redes de ensino do país.','Falta de orientação não equivale a proibição, e o texto não trata de regras das redes.'],
+['o descompasso entre a adoção da tecnologia pelos jovens e a mediação pedagógica da escola.','O uso avançou mais rápido do que a formação para usar com critério.']],
+d:'Um número fala de uso e o outro de orientação. O que a distância entre eles revela?'},
+{c:'c2',f:'Texto elaborado para esta aula.',t:'Um entregador escolhe a hora de ligar o aplicativo, mas não define o preço da corrida, desconhece os critérios de distribuição dos pedidos e pode ser bloqueado por causa de avaliações. Moto, combustível e manutenção são pagos por ele.',c2:'A situação descrita caracteriza uma relação de trabalho em que',ok:2,a:[
+['a autonomia do trabalhador é plena, visto que ele controla a duração da própria jornada.','Escolher o horário é só uma parte. Preço, distribuição de pedidos e bloqueio fogem ao controle dele.'],
+['o vínculo formal se mantém, com a gestão transferida do escritório para o celular.','O texto não menciona contrato formal, e os custos pagos pelo entregador apontam no sentido oposto.'],
+['a flexibilidade convive com o controle por algoritmos e a transferência de custos ao trabalhador.','A alternativa reúne os três elementos do texto: horário flexível, regras do aplicativo e despesas próprias.'],
+['a tecnologia elimina a subordinação, pois não existe um chefe humano dando ordens diretas.','Sem chefe visível ainda há comando: o aplicativo define preço, distribui tarefas e aplica punições.'],
+['a rigidez da linha de montagem fordista é reproduzida, com horário e local fixos.','O fordismo tinha jornada e local fixos. Aqui a marca é a flexibilização.']],
+d:'Liste o que o entregador decide e o que o aplicativo decide.'},
+{c:'c4',f:'Dados: União Internacional de Telecomunicações, 2025.',t:'Em 2025, 94% da população dos países de renda alta usava a internet, contra 23% nos países de renda baixa. Nesse contexto, serviços públicos, cursos e vagas de emprego migram cada vez mais para o meio digital.',c2:'A combinação desses dois processos tende a',ok:0,a:[
+['ampliar desigualdades já existentes, ao condicionar oportunidades a um acesso mal distribuído.','Quando a oportunidade vai para a internet e parte da população fica fora dela, a distância aumenta.'],
+['reduzir a distância entre os países, já que o meio digital elimina as barreiras geográficas.','Só funcionaria com acesso semelhante. Com 94% e 23%, a barreira continua, agora em forma digital.'],
+['afetar sobretudo os países ricos, que dependem mais dos serviços oferecidos pela internet.','Eles dependem mais, porém têm acesso quase completo. A exclusão pesa sobre quem está desconectado.'],
+['tornar a renda irrelevante, uma vez que os conteúdos digitais costumam ser gratuitos.','Mesmo com conteúdo gratuito, conexão, aparelho e formação custam dinheiro.'],
+['restringir o problema à falta de antenas, que se resolve com a expansão do sinal.','Reduz a exclusão à infraestrutura. Preço, qualidade, aparelho e habilidade também contam.']],
+d:'Junte as duas informações: quem está fora da rede e o que está indo para dentro dela.'},
+{c:'c4',f:'Texto elaborado para esta aula.',t:'Uma resposta de IA aparece na tela em segundos. Por trás dela há minerais extraídos em alguns países e refinados em outros, chips fabricados em poucas empresas, dados rotulados por trabalhadores terceirizados e servidores controlados por grandes companhias.',c2:'Sob a ótica da divisão internacional do trabalho, o texto mostra que a inteligência artificial',ok:4,a:[
+['supera a dependência de recursos naturais, por ser um produto baseado em informação.','O texto diz o oposto: há minerais, chips e servidores por trás da resposta.'],
+['distribui igualmente os lucros entre os países que participam de sua cadeia produtiva.','Participar não significa ganhar igual. Projeto e controle das empresas concentram a maior parte do valor.'],
+['dispensa o trabalho humano, substituído em todas as etapas pela automação.','O próprio texto cita a mineração e a rotulagem de dados feitas por trabalhadores.'],
+['torna o território irrelevante, porque os serviços digitais funcionam em qualquer lugar.','O uso pode ocorrer em muitos lugares, mas a produção depende de pontos bem específicos.'],
+['apoia-se em uma cadeia mundial hierarquizada, com funções desiguais entre os territórios.','Uns extraem, outros fabricam, poucos controlam. É a divisão internacional do trabalho em versão digital.']],
+d:'Procure no texto quem extrai, quem fabrica e quem controla.'},
+{c:'c4',f:'Dados: Agência Internacional de Energia, 2025; EPE, 2025.',t:'O consumo de eletricidade dos data centers no mundo pode passar de 415 TWh, em 2024, para cerca de 945 TWh, em 2030. No Brasil, 88,2% da eletricidade ofertada em 2024 veio de fontes renováveis.',c2:'Para o Brasil, a atração desses empreendimentos representa',ok:3,a:[
+['um ganho ambiental garantido, pois fontes renováveis não geram impactos socioambientais.','Toda fonte tem impacto: hidrelétricas alagam áreas, e parques eólicos e solares ocupam território.'],
+['uma opção inviável, já que a matriz elétrica nacional depende de combustíveis fósseis.','Contraria o dado do texto: 88,2% da eletricidade é de fonte renovável.'],
+['uma solução para o desemprego, por se tratar de atividade intensiva em mão de obra.','Data centers são intensivos em capital e energia. Depois da obra, empregam relativamente pouca gente.'],
+['uma vantagem locacional que exige avaliar a pressão sobre energia, água e território.','A matriz renovável atrai investimento, mas a decisão envolve custos e benefícios locais.'],
+['uma medida neutra, porque o consumo de energia ocorre no país que utiliza o serviço.','O consumo ocorre onde o servidor está. Por isso a localização é uma questão geográfica.']],
+d:'Desconfie de palavras absolutas e procure a alternativa que pesa os dois lados.'},
+{c:'c2',f:'Dados: Stanford Digital Economy Lab, 2026.',t:'Nos Estados Unidos, o emprego de jovens de 22 a 25 anos em ocupações muito expostas à IA ficou cerca de 19% abaixo do esperado, em comparação com jovens de áreas menos expostas. A diferença diminui quando se considera a escolaridade, e parte da tendência começou antes da popularização da IA generativa.',c2:'Com base no texto, é correto afirmar que o estudo',ok:1,a:[
+['demonstra que a IA causou a perda de 19% dos empregos de jovens no país.','Dois erros: transforma associação em causa e estende o dado a todos os jovens, não só aos das áreas expostas.'],
+['aponta uma associação relevante, mas não isola a IA como causa única da diferença.','Escolaridade e tendências anteriores também podem explicar parte do resultado.'],
+['descarta a influência da IA, porque a tendência começou antes de sua popularização.','Só parte da tendência é anterior. Isso enfraquece a certeza, mas não elimina a influência.'],
+['revela que os jovens mais escolarizados estão protegidos dos efeitos da automação.','O texto diz que a escolaridade ajuda a explicar a diferença, não que protege os mais escolarizados.'],
+['prevê que o mesmo percentual será observado nos demais países, inclusive no Brasil.','Os dados são dos Estados Unidos. Outros mercados têm estrutura e regras diferentes.']],
+d:'Duas coisas que acontecem juntas não são, automaticamente, causa e efeito.'}];
+const deck=$('#deck');
+Q.forEach((q,n)=>deck.insertAdjacentHTML('beforeend',`<section class="s q ${q.c}" data-q="${n}"><div class="p"><div class="hd"><span>Questão ${n+1} de 10</span><span class="pts"></span></div><blockquote class="a">${q.t}</blockquote><p class="src">${q.f}</p><p class="cmd a" style="--i:1">${q.c2}</p><button class="pv av" aria-label="Pedir uma pista ao professor"></button></div><div class="m">${q.a.map((a,i)=>`<button class="alt a" style="--i:${i+1}" data-a="${i}"><b>${'ABCDE'[i]}</b><span>${a[0]}</span></button>`).join('')}<div class="row"><button class="chip hint">Eliminar duas (vale 50)</button><button class="act" data-go="${31+n}" ${n==9?'data-res':''} hidden>${n==9?'Ver resultado':'Próxima questão'}</button></div><div class="fb" role="status" hidden></div></div></section>`));
+const S=$$('.s',deck),N=S.length;
+const val=n=>st.q[n]===Q[n].ok?(st.h[n]?50:100):0,tot=()=>Q.reduce((t,_,n)=>t+val(n),0);
+const paint=n=>{const s=S[30+n],q=Q[n],r=st.q[n],d=r!==undefined,cut=[0,1,2,3,4].filter(i=>i!=q.ok).filter((_,i)=>i==(n%4)||i==((n+2)%4));
+ s.classList.toggle('done',d);$$('.alt',s).forEach((b,i)=>{const c=st.h[n]&&!d&&cut.includes(i);b.disabled=d||c;b.classList.toggle('cut',!!c);b.classList.toggle('ok',d&&i==q.ok);b.classList.toggle('ko',d&&i==r&&i!=q.ok)});
+ $('.hint',s).hidden=d||!!st.h[n];$('.act',s).hidden=!d;const f=$('.fb',s);f.hidden=!d;
+ if(d)f.innerHTML=r==q.ok?`<b>Acertou, +${val(n)} pontos.</b> ${q.a[r][1]}`:`<b>Ainda não.</b> ${q.a[r][1]} <b>Resposta ${'ABCDE'[q.ok]}:</b> ${q.a[q.ok][1]}`;
+ $$('.pts').forEach(e=>e.textContent=tot()+' pontos')};
+const ans=(n,i)=>{if(st.q[n]!==undefined||$$('.alt',S[30+n])[i].disabled)return;st.q[n]=i;save();paint(n);const v=$('.pv',S[30+n]);if(i==Q[n].ok){beep(523,659,784,1047);conf(50);cls(v,'hop')}else{beep(220,165);cls(v,'shk')}
+ setTimeout(()=>$('.fb',S[30+n]).scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'}),60)};
+Q.forEach((q,n)=>{$$('.alt',S[30+n]).forEach((b,i)=>b.onclick=()=>ans(n,i));$('.hint',S[30+n]).onclick=()=>{st.h[n]=1;save();beep(330);paint(n)};paint(n)});
+const result=()=>{const t=tot(),c=Q.filter((q,n)=>st.q[n]===q.ok).length,f=Object.keys(st.q).length;$('#rt').textContent=c>=9?'Você mandou muito bem!':c>=6?'Bom caminho!':'Vale mais uma volta';$('#rn').textContent=`${t} de 1000`;
+ $('#rm').textContent=`${c} ${c==1?'acerto':'acertos'} em ${f} ${f==1?'questão respondida':'questões respondidas'}. `+(f<10?'Ainda faltam questões: toque em um número para voltar a ela.':c==10?'Gabaritou!':'Toque em um número para rever a explicação.');
+ $('#rq').innerHTML=Q.map((q,n)=>`<button class="chip" data-r="${n}" style="${st.q[n]===undefined?'':`background:var(--${st.q[n]===q.ok?'g':'r'});color:#fff;border-color:transparent`}" aria-label="Questão ${n+1}">${n+1}</button>`).join('');
+ $$('#rq button').forEach(b=>b.onclick=()=>{$('#dres').close();go(30+ +b.dataset.r)});$('#dres').showModal();if(c>=6){conf(120);beep(523,659,784,1047,1319)}};
+$('#rz').onclick=()=>{st.q={};st.h={};save();Q.forEach((_,n)=>paint(n));$('#dres').close();go(30)};
+
+/* ===== NAVEGAÇÃO ===== */
+const TIPS=['Arraste o globo para girar! Use as setas do teclado ou deslize para avançar.','Anote o placar. Mudar de opinião com base em dados é sinal de quem aprendeu.','Toque em qualquer etapa para ir direto a ela.','Repare: a cada fase, a máquina assume um tipo diferente de esforço humano.','Por isso a IA às vezes erra com muita segurança. Sempre confira a fonte!','Se alguém disser que sabe exatamente como será 2040, desconfie.','Respire fundo. Vamos olhar os dados antes de entrar em pânico.','Pegadinha de prova: saldo positivo não significa que todo mundo se recolocou.','Pense na profissão que você quer. Quais tarefas dela são rotina?','Exposição é possibilidade de mudança. Não confunda com demissão.','Atenção à diferença: crescer rápido em porcentagem não é o mesmo que gerar mais vagas.','Gênero, renda e profissão se cruzam. Isso é desigualdade no espaço social.','Associação não é causa. Essa ideia vale para a redação e para a vida.','Palavras para a prova: plataformização, flexibilização e precarização.','Olhe os 11 em preto: são pessoas, não estatística.','Não há resposta única aqui. O que vale é o argumento.','Agora o papo é com a gente: professor e aluno.','70% usam e 32% tiveram orientação. Guarde esse contraste.','Treino com cola parece aprendizado. A prova mostra a diferença.','Experimente pedir: “não me dê a resposta, me faça perguntas”.','Toque nos cartões. Qual deles mais marcou a sua vida escolar?','Quem explica o próprio caminho dificilmente terceirizou o raciocínio.','A palavra-chave da lei é finalidade: pedagógica, saúde, inclusão ou emergência.','Exclusão digital é tema quente de redação!','TWh é terawatt-hora: um trilhão de watts-hora.','Lembrou da divisão internacional do trabalho? É ela, em versão digital.','País com vantagem natural ainda precisa de política pública para aproveitá-la.','Escolha uma competência só e treine por um mês.','Regra de ouro: nunca coloque na IA o que você não publicaria num mural.','Preparado? São 10 questões, 1.000 pontos. Leia o enunciado inteiro!',...Q.map(q=>'Pista: '+q.d)];
+let cur=0,tt;
+const tip=()=>{const t=$('#tip');clearTimeout(tt);if(!t.hidden){t.hidden=true;return}t.textContent=TIPS[cur];t.hidden=false;tt=setTimeout(()=>t.hidden=true,9000);beep(600,760)};
+const jump=(i,sm)=>deck.scrollTo({left:i*deck.clientWidth,behavior:sm&&!calm?'smooth':'instant'});
+let tgt=0;
+const go=i=>{i=Math.max(0,Math.min(N-1,i));const near=Math.abs(i-cur)<2;tgt=i;hand=false;S[i].scrollTop=0;if(i!=cur)set(i);jump(i,near)};
+const cnt=s=>$$('[data-n]',s).forEach(e=>{const n=+e.dataset.n,t0=performance.now();const f=t=>{const k=calm?1:Math.min(1,Math.max(0,(t-t0)/1100));e.textContent=Math.round(n*(1-(1-k)**3))+' mi';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+const set=i=>{const old=cur;cur=i;S.forEach((s,j)=>{s.classList.toggle('was',j==old&&j!=i);s.classList.toggle('on',j==i);s.inert=j!=i});$('#num').textContent=`${i+1} / ${N}`;$('#prog i').style.width=(i+1)/N*100+'%';$('#tip').hidden=true;cnt(S[i]);try{history.replaceState(null,'','#s'+(i+1))}catch(e){}};
+let sct,hand=false;for(const v of['wheel','touchstart','pointerdown'])deck.addEventListener(v,()=>hand=true,{passive:true});deck.addEventListener('scroll',()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(hand&&i!=cur)set(i);clearTimeout(sct);sct=setTimeout(()=>{if(hand)tgt=cur;else if(Math.abs(deck.scrollLeft-tgt*deck.clientWidth)>2)jump(tgt)},250)});
+const step=d=>{beep(d>0?500:400);go(tgt+d)};
+$('#nx').onclick=()=>step(1);$('#pr').onclick=()=>step(-1);$('#tipb').onclick=tip;
+$$('.av').forEach(b=>b.onclick=()=>{cls(b,'hop');tip()});
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>b.hasAttribute('data-res')?result():go(+b.dataset.go)));
+$$('[data-show]').forEach(b=>b.onclick=()=>{const e=$('#'+b.dataset.show);e.hidden=!e.hidden;b.setAttribute('aria-expanded',!e.hidden);beep(520);if(!e.hidden)e.scrollIntoView({block:'nearest'})});
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+const ful=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():R.requestFullscreen();p&&p.catch(()=>{})}catch(e){}};$('#fs').onclick=ful;
+const mute=()=>{son=!son;$('#snd').setAttribute('aria-pressed',son);$('#mut').setAttribute('visibility',son?'hidden':'visible')};$('#snd').onclick=mute;
+const idx=()=>$('#dix').showModal();$('#ixb').onclick=idx;
+addEventListener('keydown',e=>{if($('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,inp=e.target.matches?.('input');if(inp&&k.startsWith('Arrow'))return;
+ if(k=='ArrowRight'||k=='PageDown'||(k==' '&&!e.target.closest?.('button')&&!inp)){e.preventDefault();step(1)}else if(k=='ArrowLeft'||k=='PageUp'){e.preventDefault();step(-1)}else if(k=='Home')go(0);else if(k=='End')go(N-1);
+ else if(cur>=30&&/^[a-e]$/i.test(k))ans(cur-30,'abcde'.indexOf(k.toLowerCase()));else if(/^f$/i.test(k))ful();else if(/^s$/i.test(k))mute();else if(/^i$/i.test(k))idx();else if(/^d$/i.test(k))tip()});
+const ro=new ResizeObserver(()=>jump(cur));ro.observe(deck);
+const names=S.map((s,i)=>i>=30?`Questão ${i-29}`:$('h1,h2',s)?.textContent||'Caminho da aula');
+$('#ix').innerHTML=names.map((n,i)=>`<button class="${(S[i].className.match(/c\d/)||['c5'])[0]}">${i+1}. ${n}</button>`).join('');$$('#ix button').forEach((b,i)=>b.onclick=()=>{$('#dix').close();go(i)});
+$('#src').innerHTML=[['Fórum Econômico Mundial, Future of Jobs Report 2025','https://www.weforum.org/publications/the-future-of-jobs-report-2025/'],['FMI, Gen-AI: Artificial Intelligence and the Future of Work (2024)','https://www.imf.org/en/Publications/Staff-Discussion-Notes/Issues/2024/01/14/Gen-AI-Artificial-Intelligence-and-the-Future-of-Work-542379'],['OIT, índice global de exposição ocupacional à IA generativa (2025)','https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure'],['Stanford, Canaries in the Coal Mine? (revisão de 2026)','https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine'],['IBGE, trabalhadores por aplicativos','https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2012-agencia-de-noticias/noticias/44806-numero-de-trabalhadores-por-aplicativos-cresceu-25-4-entre-2022-e-2024.html'],['Diário do Comércio, dados de 2025 do IBGE sobre aplicativos','https://diariodocomercio.com.br/economia/2-milhoes-de-pessoas-que-trabalham-por-aplicativos/'],['Cetic.br, TIC Educação 2024 (resumo executivo)','https://www.cetic.br/media/docs/publicacoes/2/pt/20251027172336/tic_educacao_2024_resumo_executivo.pdf'],['Bastani et al., PNAS (2025)','https://papers.ssrn.com/abstract=4895486'],['UNESCO e ONU, falta de professores no mundo','https://news.un.org/en/story/2024/02/1147067'],['Lei nº 15.100/2025','https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/Lei/L15100.htm'],['UIT, Facts and Figures 2025','https://www.itu.int/itu-d/reports/statistics/facts-figures-2025/'],['Agência Internacional de Energia, Energy and AI (2025)','https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai'],['Agência Internacional de Energia, minerais críticos (2025)','https://www.iea.org/reports/global-critical-minerals-outlook-2025/executive-summary'],['EPE e MME, Balanço Energético Nacional 2025','https://agenciagov.ebc.com.br/noticias/202505/brasil-avanca-na-renovabilidade-das-matrizes-em-2024-aponta-balanco-energetico-nacional']].map(([a,b])=>`<li><a href="${b}" target="_blank" rel="noopener">${a}</a></li>`).join('');
+
+/* ===== INTERAÇÕES ===== */
+{const O=[['Criar mais empregos','var(--g)'],['Eliminar mais empregos','var(--r)'],['Mudar quase todos eles','var(--y)']],b=$('#vote');b.innerHTML=O.map(o=>`<button style="--q:${o[1]}"><b>0</b><span>${o[0]}</span></button>`).join('');
+const d=()=>{const t=st.v.reduce((a,c)=>a+c,0);$$('button',b).forEach((e,i)=>{e.style.setProperty('--h',t?st.v[i]/t*100+'%':'0%');$('b',e).textContent=st.v[i]});$('#vt').textContent=t?`${t} ${t==1?'voto':'votos'}`:'Nenhum voto ainda'};
+$$('button',b).forEach((e,i)=>e.onclick=()=>{st.v[i]++;save();beep(440+i*110);d()});$('#vz').onclick=()=>{st.v=[0,0,0];save();d()};d()}
+{const I=['<circle cx="24" cy="24" r="18"/><path d="M24 13v12l8 5"/>','<path d="M8 18h32v22H8zM18 18v-7h12v7M8 28h32"/>','<path d="M24 8 4 18l20 10 20-10zM12 23v12q12 8 24 0V23"/>','<circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6q-14 18 0 36M24 6q14 18 0 36"/>','<path d="M10 42V6h26l-6 9 6 9H10"/>'];
+$('#road').innerHTML=[['c1','Como chegamos aqui','Revoluções técnicas, o que é a IA e cenários',3],['c2','Trabalho','Vagas, tarefas, jovens e aplicativos',6],['c3','Educação','IA na escola, avaliação e celular',16],['c4','Mundo e Brasil','Internet, energia e cadeia global',23],['c5','Como se preparar','Competências, uso responsável e superquiz',27]].map((r,i)=>`<button class="${r[0]} a" style="--i:${i}" data-k="${r[3]}"><svg class="ic" viewBox="0 0 48 48">${I[i]}</svg><h3>${r[1]}</h3><p>${r[2]}</p></button>`).join('');$$('#road button').forEach(b=>b.onclick=()=>go(+b.dataset.k))}
+{const D=[['1760','Vapor','A máquina faz força','Fábricas a carvão concentram operários nas cidades. O artesão perde espaço, e o ritmo passa a ser o da máquina.'],['1870','Eletricidade','A máquina faz em série','Aço, petróleo e linha de montagem. O trabalho é dividido em gestos repetidos, e o consumo de massa cresce.'],['1970','Informática','A máquina calcula','Robôs, computadores e internet. A produção se espalha pelo mundo, e o setor de serviços ganha peso.'],['Hoje','IA e dados','A máquina escreve, desenha e recomenda','Pela primeira vez a automação alcança em larga escala tarefas de linguagem e criação, inclusive de profissionais com diploma.']],m=$('[data-pick=rev]');m.innerHTML='<div class="tl"></div><div class="note" aria-live="polite" style="min-height:9rem"></div><p class="src">Datas de início aproximadas. As fases chegaram em épocas diferentes a cada país.</p>';pick($('.tl',m),D.map(d=>`<b>${d[0]}</b>${d[1]}`),i=>$('.note',m).innerHTML=`<div class="pane"><h3>${D[i][2]}</h3><p>${D[i][3]}</p></div>`,0,'')}
+{const G=[['O Brasil tem a maior',[['floresta',46],['biodiversidade',33],['população',12]]],['floresta',[['tropical',71],['do',18],['plantada',6]]],['tropical',[['do',82],['e',11],['da',4]]],['do',[['mundo.',77],['planeta.',19],['sistema solar.',1]]],['mundo.',[]]];let n=0;const d=()=>{$('#gen').innerHTML=G.slice(0,n+1).map((g,i)=>i&&i==n?`<mark>${g[0]}</mark>`:g[0]).join(' ')+(n<4?' …':'');$('#genb').innerHTML=n<4?G[n][1].map((w,i)=>`<div class="bar"><span>${w[0]}</span><i style="--w:${w[1]}%;${i?'background:var(--line)':''}"></i><b>${w[1]}%</b></div>`).join(''):'<p class="note">A frase ficou fluente porque cada palavra era a mais provável. Mas quem garante que está correta é você, ao conferir a fonte.</p>';$('#gn').disabled=n>3;$('#gn').style.opacity=n>3?.4:1};$('#gn').onclick=()=>{n++;beep(400+n*80);d()};$('#gr').onclick=()=>{n=0;d()};d()}
+{const C=[['Mudança lenta','Custos altos, erros e regras seguram a adoção.',['Empresas testam, poucas transformam a rotina','Escolas usam IA em projetos isolados','Há tempo para requalificar, mas o ganho demora']],['Mudança gradual','A IA entra como assistente na maioria das profissões.',['Tarefas repetitivas diminuem e funções se combinam','Professores usam IA para planejar e dar retorno','Formação contínua vira parte do emprego']],['Mudança acelerada','Sistemas autônomos assumem processos inteiros.',['Vagas de entrada encolhem antes de surgirem outras','Currículos e provas envelhecem depressa','Proteção social e regulação viram urgência']]];const d=()=>{const c=C[$('#cen').value];$('#ceno').innerHTML=`<div class="pane"><h3>${c[0]}</h3><p style="margin-bottom:1rem">${c[1]}</p><div class="three">${c[2].map((t,i)=>`<div class="note"><b>${['Trabalho','Educação','Sociedade'][i]}</b><br>${t}</div>`).join('')}</div></div>`};$('#cen').oninput=()=>{beep(380+$('#cen').value*120);d()};d()}
+const TG=['Automatizável','IA ajuda','Humano no centro'];
+{const P={Professor:[['Montar uma lista de exercícios',1],['Lançar notas no sistema',0],['Perceber que um aluno não está bem',2],['Mediar um debate difícil',2],['Adaptar um texto a cada turma',1]],Contador:[['Digitar notas fiscais',0],['Conferir lançamentos repetidos',0],['Explicar riscos ao cliente',2],['Simular cenários de imposto',1],['Assinar e responder pelo balanço',2]],Enfermeiro:[['Preencher relatório padrão',0],['Acompanhar alertas dos monitores',1],['Fazer um curativo',2],['Acolher a família',2],['Organizar a escala do plantão',1]],Jornalista:[['Transcrever uma entrevista',0],['Resumir documentos longos',1],['Conquistar a confiança de uma fonte',2],['Checar um fato no local',2],['Sugerir títulos',1]]};const k=Object.keys(P);pick($('#prof'),k,i=>{$('#task').innerHTML=P[k[i]].map(t=>`<button><span>${t[0]}</span><span class="tag">Revelar</span></button>`).join('');$$('#task button').forEach((b,j)=>b.onclick=()=>{const v=P[k[i]][j][1],t=$('.tag',b);t.textContent=TG[v];t.className='tag t'+v;cls(t,'hop');beep(350+v*150)})})}
+const ppl=e=>{e.innerHTML=Array.from({length:100},(_,i)=>`<i style="--d:${i}"></i>`).join('');return $$('i',e)};
+{const p=ppl($('#fmip')),D=[['Mundo',40,'dos empregos do mundo têm alguma exposição à IA.'],['Economias avançadas',60,'dos empregos expostos, com muito peso de escritórios e serviços.'],['Emergentes',40,'dos empregos expostos, em economias mais diversas.'],['Baixa renda',26,'dos empregos expostos. O risco aqui é ficar também sem os benefícios.']];pick($('#fmi'),D.map(d=>d[0]),i=>{$('#fmin').textContent=D[i][1]+'%';$('#fmit').textContent=D[i][2];p.forEach((e,j)=>e.classList.toggle('x',j<D[i][1]))})}
+{const D=[['Especialista em IA',1],['Caixa',0],['Trabalhador rural',1],['Digitador de dados',0],['Entregador',1],['Caixa de banco',0],['Desenvolvedor de software',1],['Assistente administrativo',0]];let ok=0;$('#guess').innerHTML=D.map(d=>`<div class="gc"><b>${d[0]}</b><div class="row"><button class="chip" data-v="1">Alta</button><button class="chip" data-v="0">Queda</button></div></div>`).join('');$$('.gc').forEach((c,i)=>$$('button',c).forEach(b=>b.onclick=()=>{const r=+b.dataset.v==D[i][1];if(r)ok++;c.classList.add(D[i][1]?'up':'dn');$('.row',c).innerHTML=`<span><b>${D[i][1]?'Em alta':'Em queda'}.</b> ${r?'Você acertou.':'Surpresa!'}</span>`;cls(c,r?'hop':'shk');r?beep(523,784):beep(220);$('#gsc').textContent=`${ok} de 8 acertos`}))}
+{const p=ppl($('#wef')),T=['<b>41 pessoas</b> devem seguir sem uma requalificação importante até 2030.','<b>59 pessoas</b> vão precisar aprender algo novo para continuar no emprego ou mudar de função.','<b>11 das 59</b>, em preto, provavelmente não vão receber a formação de que precisam. No mundo, são mais de 120 milhões de trabalhadores em risco.'];pick($('#wefb'),['Sem grande mudança','Precisam de formação','Podem ficar para trás'],i=>{$('#weft').innerHTML=T[i];p.forEach((e,j)=>{e.className=i==0?(j>=59?'x':''):i==1?(j<59?'x':''):(j<11?'z':j<59?'x':'')})},1)}
+{const L=[['Salários','var(--g)'],['Lucro e investimento','var(--b)'],['Menos horas de trabalho','var(--y)']],v=[3,4,3],b=$('#ficha');b.innerHTML=L.map((l,i)=>`<div><div class="col"><i style="--q:${l[1]}"></i></div><b style="line-height:1.15">${l[0]}</b><div class="st"><button data-d="-1" aria-label="Tirar ficha de ${l[0]}">−</button><b></b><button data-d="1" aria-label="Pôr ficha em ${l[0]}">+</button></div></div>`).join('');const d=()=>{const s=10-v.reduce((a,c)=>a+c,0),m=v.indexOf(Math.max(...v));$$('.col i',b).forEach((e,i)=>e.style.setProperty('--h',v[i]*10+'%'));$$('.st b',b).forEach((e,i)=>e.textContent=v[i]);$('#fichat').innerHTML=s?`Você ainda tem <b>${s} ${s==1?'ficha':'fichas'}</b>.`:v.filter(x=>x==v[m]).length>1?'Você dividiu sem um vencedor claro. Quem reclamaria primeiro dessa divisão?':['Mais renda para consumir, e a empresa terá menos para investir. Como manter a competitividade?','Mais capacidade de investir, e o trabalhador pode não sentir o ganho. Quem regula isso?','Mais tempo livre e possível divisão de vagas. O salário deve continuar igual?'][m]};$$('.st button',b).forEach((e,i)=>e.onclick=()=>{const k=i>>1,x=+e.dataset.d,s=v.reduce((a,c)=>a+c,0);if(v[k]+x<0||s+x>10){beep(200);return}v[k]+=x;beep(400+v[k]*40);d()});d()}
+{const D=[[['Chat livre',48],['Chat com pistas',127]],[['Chat livre',-17],['Chat com pistas',0]]];pick($('#pn'),['No treino, com IA','Na prova, sem IA'],i=>{$('#pnb').innerHTML=D[i].map(d=>`<div class="bar"><span>${d[0]}</span><i style="--w:${Math.abs(d[1])/1.3}%;background:var(--${d[1]<0?'r':'g'})"></i><b>${d[1]>0?'+':d[1]<0?'−':'≈ '}${Math.abs(d[1])}%</b></div>`).join('');$('#pnt').innerHTML=i?'<b>A virada:</b> quem recebia a resposta pronta foi pior sozinho. Quem recebia pistas empatou com o grupo sem IA.':'Com ajuda ligada, os dois grupos parecem ter aprendido muito. Será?'})}
+{const D=[[['me','Faça uma redação sobre desigualdade digital.'],['ia','Claro! Aqui está o texto completo, com introdução, desenvolvimento e conclusão…'],['me','Valeu! (copia, cola e entrega)']],[['me','Vou escrever sobre desigualdade digital. Não escreva por mim: faça perguntas para eu montar a tese.'],['ia','Combinado. Para você, o problema maior é ter sinal, poder pagar ou saber usar? Que exemplo da sua cidade mostra isso?'],['me','Pagar! No meu bairro o sinal pega, mas os dados acabam no meio do mês. Essa é a minha tese.']]];pick($('#ch'),['Faça por mim','Me ajude a pensar'],i=>$('#chat').innerHTML=D[i].map(m=>`<p class="${m[0]}">${m[1]}</p>`).join(''))}
+const flips=b=>$$('.fl',b).forEach(f=>f.onclick=()=>{f.setAttribute('aria-expanded',f.getAttribute('aria-expanded')!='true');beep(560)});
+$('#hum').innerHTML=[['Percebe','Nota o silêncio, o cansaço e a dúvida que ninguém teve coragem de falar.'],['Provoca','Escolhe a pergunta certa, na hora certa, para aquela turma.'],['Dá sentido','Liga o conteúdo ao bairro, à notícia e à vida de quem está ali.'],['Responde por suas escolhas','Tem compromisso ético com cada estudante. Um programa não tem.']].map((h,i)=>`<button class="fl a" style="--i:${i+2};min-height:7rem" aria-expanded="false"><h3>${h[0]}</h3><p>${h[1]}</p><small>Abrir</small></button>`).join('');$$('.s').forEach(s=>flips(s));
+{const D=[['Redação feita em casa','Rascunhos em sala, versão final e conversa sobre as escolhas'],['Resumo de um capítulo','Comparar o resumo da IA com o livro e apontar os erros'],['Lista com 20 exercícios iguais','Cinco problemas, com explicação oral do raciocínio'],['Pesquisa copiada da internet','Investigação no bairro, com dados colhidos pela turma'],['Prova só de memória','Análise de mapa, gráfico ou caso inédito']];$('#aval').innerHTML=D.map(d=>`<button><span>${d[0]}</span><span class="tag">Transformar</span></button>`).join('');$$('#aval button').forEach((b,i)=>b.onclick=()=>{const t=$('.tag',b),on=t.classList.toggle('t2');$('span',b).textContent=D[i][on?1:0];t.textContent=on?'Novo formato':'Transformar';cls(t,'hop');beep(on?620:420)})}
+const sem=(id,D)=>{const e=$(id);e.innerHTML=D.map(d=>`<button><i></i><span>${d[0]}<small hidden>${d[2]}</small></span></button>`).join('');$$('button',e).forEach((b,i)=>b.onclick=()=>{$('i',b).className='k'+D[i][1];$('small',b).hidden=false;cls($('i',b),'hop');beep([700,500,250][D[i][1]])})};
+sem('#lei',[['Rolar rede social durante o recreio',2,'Não pode. A restrição vale também para o recreio e os intervalos.'],['Usar o celular em atividade de mapa orientada pelo professor',0,'Pode. O uso pedagógico, com orientação de profissional da educação, é permitido.'],['Aluno com deficiência usar aplicativo de acessibilidade',0,'Pode. A lei garante acessibilidade e inclusão.'],['Controlar a glicemia pelo celular',0,'Pode. Condições de saúde estão entre as exceções.'],['Gravar o colega na aula para postar',2,'Não pode. Não há finalidade pedagógica e ainda fere a imagem do colega.']]);
+sem('#semf',[['Pedir explicação de um conceito com outro exemplo',0,'Siga: a IA apoia, e você continua pensando.'],['Usar um dado que a IA informou',1,'Cuidado: encontre a fonte original antes de citar.'],['Entregar texto da IA como se fosse seu',2,'Pare: é desonesto e você não aprende.'],['Enviar documentos ou fotos de colegas',2,'Pare: são dados pessoais de outra pessoa.'],['Corrigir a gramática do seu texto',1,'Cuidado: revise cada sugestão e siga a regra combinada com o professor.'],['Treinar para a prova com perguntas da IA',0,'Siga: responda sozinho primeiro e confira depois.']]);
+{const v=$('#srv');v.innerHTML=Array.from({length:40},(_,i)=>{const x=(i%10)*52+4,y=(i>>2*0)/10;return`<g transform="translate(${x} ${Math.floor(y)*52+4})"><rect width="44" height="44" rx="5" fill="#23282d"/><rect class="led" x="7" y="9" width="30" height="7" rx="3" fill="#59636a" style="transition:fill .3s ${i*15}ms"/><rect class="led" x="7" y="24" width="30" height="7" rx="3" fill="#59636a" style="transition:fill .3s ${i*15}ms"/></g>`}).join('');const L=$$('.led',v),D=[['2024',415,'Cerca de 1,5% de toda a eletricidade consumida no planeta.'],['2030 (projeção)',945,'Mais que o dobro em seis anos, perto de 3% do consumo mundial. A IA é o principal motor desse aumento.']];pick($('#en'),D.map(d=>d[0]),i=>{$('#enn').textContent=D[i][1];$('#ent').textContent=D[i][2];L.forEach((l,j)=>l.setAttribute('fill',j<80*D[i][1]/945?'#3ddc6d':'#59636a'))})}
+/* balança */
+{const D=[['88,2% da eletricidade é renovável',-1],['Agro e bancos já muito digitais',-1],['38,1% dos ocupados na informalidade',1],['Só 32% do ensino médio com orientação sobre IA',1],['Mercado interno grande',-1],['Chips e plataformas vêm de fora',1]],on=D.map(()=>0);const b=$('#bal');b.innerHTML=D.map(d=>`<button class="chip" style="border-radius:.5rem;line-height:1.2" aria-pressed="false">${d[0]}</button>`).join('');const d=()=>{const l=D.filter((x,i)=>on[i]&&x[1]<0).length,r=D.filter((x,i)=>on[i]&&x[1]>0).length;$('#beam').style.transform=`rotate(${(r-l)*4}deg)`;$('#pl').innerHTML=[[80,l,'#0b7a34','A favor'],[440,r,'#c4161c','Contra']].map(([x,n,c,t])=>`<path d="M${x} 34 ${x-60} 112H${x+60}Z" fill="none" stroke="#23282d" stroke-width="3"/><path d="M${x-66} 112H${x+66}Q${x} 160 ${x-66} 112" fill="${c}"/>${Array.from({length:n},(_,i)=>`<rect x="${x-52+i*36}" y="80" width="32" height="32" rx="4" fill="${c}"/>`).join('')}<text x="${x}" y="164" text-anchor="middle" font-weight="800" font-size="18" fill="#23282d">${t}</text>`).join('')};$$('button',b).forEach((e,i)=>e.onclick=()=>{on[i]^=1;e.setAttribute('aria-pressed',!!on[i]);beep(D[i][1]<0?600:300);d()});d()}
+{const K=['Pensamento analítico','Comunicação','Criatividade','Uso de tecnologia','Colaboração'],A=['Pegue uma notícia por semana e separe fato, opinião e fonte.','Explique um conteúdo em um minuto para alguém de casa.','Resolva o mesmo problema de três jeitos diferentes.','Aprenda uma ferramenta nova e ensine a um colega.','Assuma um papel diferente no próximo trabalho em grupo.'];$('#sk').innerHTML=K.map((k,i)=>`<label for="sk${i}"><span>${k}</span><input type="range" id="sk${i}" min="1" max="5" value="${st.k[i]}"><b></b></label>`).join('');const pt=(i,r)=>{const a=-Math.PI/2+i*Math.PI*.4;return[(Math.cos(a)*r).toFixed(1),(Math.sin(a)*r).toFixed(1)]};const d=()=>{$('#rad').innerHTML=[1,2,3,4,5].map(r=>`<polygon points="${K.map((_,i)=>pt(i,r*20)).join(' ')}" fill="none" stroke="#c9d0d3" stroke-width="1.5"/>`).join('')+`<polygon points="${st.k.map((v,i)=>pt(i,v*20)).join(' ')}" fill="#f0b400" fill-opacity=".75" stroke="#23282d" stroke-width="3"/>`+K.map((k,i)=>{const p=pt(i,114);return`<text x="${p[0]}" y="${+p[1]+4}" text-anchor="middle" font-size="13" font-weight="800" fill="#23282d">${k.split(' ').pop().replace(/^./,c=>c.toUpperCase())}</text>`}).join('');$$('#sk b').forEach((b,i)=>b.textContent=st.k[i]);const m=st.k.indexOf(Math.min(...st.k));$('#skt').innerHTML=`<b>Desafio da semana, ${K[m].toLowerCase()}:</b> ${A[m]}`};$$('#sk input').forEach((e,i)=>e.oninput=()=>{st.k[i]=+e.value;save();d()});d()}
+
+/* ===== GLOBO ===== */
+const LAND=@@LAND@@,rad=Math.PI/180;
+const globe=(cv,o)=>{const x=cv.getContext('2d'),sec=cv.closest('.s');let lo=-50,la=o.la||-5,to=null,drag=null,sz=0;
+ const P=(a,b,R,c)=>{const l=(a-lo)*rad,f=b*rad,p=la*rad,z=Math.sin(p)*Math.sin(f)+Math.cos(p)*Math.cos(f)*Math.cos(l);return[c+R*Math.cos(f)*Math.sin(l),c-R*(Math.cos(p)*Math.sin(f)-Math.sin(p)*Math.cos(f)*Math.cos(l)),z]};
+ const draw=t=>{const d=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*d);if(!w)return;if(w!=sz){cv.width=cv.height=sz=w}const c=w/2,R=c*.94;x.clearRect(0,0,w,w);x.save();x.beginPath();x.arc(c,c,R,0,7);x.clip();
+  ['#e0a500','#00a0c4','#12a546','#c4161c'].forEach((k,i)=>{const a=(-75+i*90)*rad;x.fillStyle=k;x.beginPath();x.moveTo(c,c);x.arc(c,c,R*1.1,a,a+Math.PI/2+.01);x.fill()});
+  x.fillStyle='#fff';const r=w*.0062;for(let i=0;i<LAND.length;i+=2){const p=P(LAND[i],LAND[i+1],R,c);if(p[2]>0){x.globalAlpha=.35+.65*p[2];x.beginPath();x.arc(p[0],p[1],r*(.45+.6*p[2]),0,7);x.fill()}}x.globalAlpha=1;
+  const cs=o.pts;for(let i=0;i<cs.length;i++){const a=cs[i],b=cs[(i+1)%cs.length],n=26,h=((t/2600+i*.37)%1)*n;x.lineWidth=w*.004;x.strokeStyle='#23282d';x.beginPath();let pen=0;for(let j=0;j<=n;j++){let dl=b[0]-a[0];if(dl>180)dl-=360;if(dl<-180)dl+=360;const k=j/n,p=P(a[0]+dl*k,a[1]+(b[1]-a[1])*k+Math.sin(k*Math.PI)*10,R,c);if(p[2]>0){pen?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);pen=1;if(Math.abs(j-h)<.6){x.fillStyle='#23282d';x.fillRect(p[0]-w*.007,p[1]-w*.007,w*.014,w*.014)}}else pen=0}x.stroke();const q=P(a[0],a[1],R,c);if(q[2]>0){const s=o.sel===i;x.fillStyle='#23282d';x.beginPath();x.arc(q[0],q[1],w*(s?.03+.006*Math.sin(t/200):.012),0,7);x.fill();if(s){x.fillStyle='#fff';x.beginPath();x.arc(q[0],q[1],w*.013,0,7);x.fill()}}}
+  x.restore()};
+ let last=0;const loop=t=>{if(sec.classList.contains('on')||!last){if(to){let d=((to[0]-lo+540)%360)-180;lo+=d*(calm?1:.08);la+=(to[1]-la)*(calm?1:.08)}else if(!drag&&!calm&&o.spin)lo+=Math.min(50,t-last)*.008;draw(calm?0:t);last=t}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,lo,la];to=null;try{cv.setPointerCapture(e.pointerId)}catch(_){}};cv.onpointermove=e=>{if(drag){const k=180/cv.clientWidth;lo=drag[2]-(e.clientX-drag[0])*k;la=Math.max(-60,Math.min(60,drag[3]+(e.clientY-drag[1])*k))}};cv.onpointerup=cv.onpointercancel=()=>drag=null;
+ return{fly:i=>{o.sel=i;to=[o.pts[i][0],o.pts[i][1]*.7]}}};
+globe($('[data-globe=capa]'),{spin:1,pts:[[-47,-16],[-74,41],[3,49],[37,-1],[77,28],[121,25],[151,-34]]});
+{const D=[['Taiwan',121,24,'Fábrica dos chips','Concentra a fabricação dos processadores mais avançados. Uma crise na ilha afeta a produção de eletrônicos no mundo todo.'],['China',104,35,'Refino de minerais','Lidera o refino de 19 entre 20 minerais estratégicos analisados pela Agência Internacional de Energia, com fatia média perto de 70%.'],['R. D. do Congo',25,-10,'Extração de cobalto','Maior produtor mundial de cobalto, usado em baterias. A riqueza sai do subsolo, e boa parte do valor é agregada em outros países.'],['Quênia',37,0,'Trabalho invisível','Trabalhadores terceirizados classificam textos e imagens que ajudam a treinar sistemas de IA, em geral com baixa remuneração.'],['Estados Unidos',-115,40,'Comando e capital','Sede de várias das maiores empresas de IA e de nuvem. É onde se concentram decisões, patentes e grande parte dos lucros.'],['Brasil',-50,-12,'Mercado e energia','Grande consumidor de serviços digitais, com matriz elétrica renovável que atrai data centers. O desafio é não ser só usuário e fornecedor de energia.']],g=globe($('[data-globe=cadeia]'),{pts:D.map(d=>[d[1],d[2]])});pick($('#lug'),D.map(d=>d[0]),i=>{g.fly(i);$('#lugt').innerHTML=`<div class="pane"><h3>${D[i][3]}</h3><p>${D[i][4]}</p></div>`},5)}
+/* degrau que cai */
+if(!calm)$('#deg').animate([{transform:'none',opacity:1},{transform:'none',opacity:1,offset:.45},{transform:'translate(6px,45px) rotate(9deg)',opacity:.9,offset:.62},{transform:'translate(6px,45px) rotate(9deg)',opacity:.9,offset:.9},{transform:'none',opacity:1}],{duration:5000,iterations:Infinity});$('#deg').style.transformBox='fill-box';
+const h=()=>{const m=/^#s(\d+)$/.exec(location.hash);return m?Math.min(N,Math.max(1,+m[1]))-1:0};
+const i0=h();set(i0);tgt=i0;jump(i0);addEventListener('hashchange',()=>{if(h()!=cur)go(h())});
+}</script></body></html>
