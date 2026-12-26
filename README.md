@@ -24,4 +24,4 @@ python3 build.py
 
 ## Atalhos
 
-Setas para navegar, A a E para responder, F tela cheia, D dica, I índice e fontes, S som.
+Setas ou clique nas bordas da tela para navegar, A a E para responder, F tela cheia, D dica, I índice e fontes, S som.
